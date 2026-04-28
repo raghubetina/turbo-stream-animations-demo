@@ -1,0 +1,26 @@
+<% content_for :title, "Items" %>
+
+<div class="container py-4" style="max-width: 720px;">
+  <% if notice.present? %>
+    <div class="alert alert-success" role="alert"><%= notice %></div>
+  <% end %>
+
+  <h1 class="mb-4">Items</h1>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h2 class="h5 card-title">Add an item</h2>
+      <div id="new_item">
+        <%= render "form", item: Item.new %>
+      </div>
+    </div>
+  </div>
+
+  <div id="items">
+    <%= render @items %>
+  </div>
+
+  <% if @items.empty? %>
+    <p class="text-muted">No items yet. Add one above.</p>
+  <% end %>
+</div>

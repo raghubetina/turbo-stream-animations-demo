@@ -1,0 +1,20 @@
+<div id="<%= dom_id item %>" class="card mb-2 shadow-sm" data-turbo-stream-animate>
+  <div class="card-body d-flex justify-content-between align-items-center">
+    <div class="me-3">
+      <h5 class="card-title mb-1"><%= item.name %></h5>
+      <p class="card-text text-muted mb-0 small"><%= item.description %></p>
+    </div>
+    <div class="d-flex gap-2 flex-shrink-0">
+      <%= button_to "Touch", item, method: :patch,
+            params: { item: { description: "Touched at #{Time.current.strftime("%H:%M:%S")}" } },
+            class: "btn btn-sm btn-outline-primary",
+            form: { class: "m-0" } %>
+      <%= link_to "Edit", edit_item_path(item),
+            class: "btn btn-sm btn-outline-secondary",
+            data: { turbo_stream: true } %>
+      <%= button_to "Delete", item, method: :delete,
+            class: "btn btn-sm btn-outline-danger",
+            form: { class: "m-0" } %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<%# No data-turbo-stream-animate here: entering edit mode is a UI state change,
+    not a data change, so we don't want the change-phase flash. The item card
+    that replaces this form (on Save or Cancel) does have the attribute, so
+    leaving edit mode flashes normally. %>
+<div id="<%= dom_id item %>" class="card mb-2 shadow-sm border-primary">
+  <div class="card-body">
+    <%= form_with(model: item) do |form| %>
+      <% if item.errors.any? %>
+        <div class="alert alert-danger small py-2 mb-3">
+          <% item.errors.full_messages.each do |msg| %>
+            <div><%= msg %></div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="mb-2">
+        <%= form.label :name, class: "form-label small text-muted mb-1" %>
+        <%= form.text_field :name, class: "form-control form-control-sm" %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :description, class: "form-label small text-muted mb-1" %>
+        <%= form.textarea :description, class: "form-control form-control-sm", rows: 2 %>
+      </div>
+
+      <div class="d-flex gap-2">
+        <%= form.submit "Save", class: "btn btn-sm btn-primary" %>
+        <%= link_to "Cancel", item_path(item),
+              class: "btn btn-sm btn-outline-secondary",
+              data: { turbo_stream: true } %>
+      </div>
+    <% end %>
+  </div>
+</div>
